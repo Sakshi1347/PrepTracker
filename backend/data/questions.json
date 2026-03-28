@@ -1,0 +1,370 @@
+[
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Arrays",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/two-sum/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Arrays",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Strings",
+    "title": "Valid Anagram",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/valid-anagram/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Linked List",
+    "title": "Reverse Linked List",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/reverse-linked-list/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Stack",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/valid-parentheses/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Queue",
+    "title": "Implement Queue using Stacks",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/implement-queue-using-stacks/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Trees",
+    "title": "Maximum Depth of Binary Tree",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Graphs",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "link": "https://leetcode.com/problems/number-of-islands/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "link": "https://leetcode.com/problems/longest-increasing-subsequence/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "link": "https://leetcode.com/problems/coin-change/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Graphs",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "link": "https://leetcode.com/problems/word-ladder/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "Edit Distance",
+    "difficulty": "Hard",
+    "link": "https://leetcode.com/problems/edit-distance/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Arrays",
+    "title": "Kadane's Algorithm",
+    "difficulty": "Medium",
+    "link": "https://www.geeksforgeeks.org/largest-sum-contiguous-subarray/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Strings",
+    "title": "Longest Common Prefix in an Array",
+    "difficulty": "Easy",
+    "link": "https://www.geeksforgeeks.org/longest-common-prefix-in-an-array/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Linked List",
+    "title": "Detect Loop in Linked List",
+    "difficulty": "Easy",
+    "link": "https://www.geeksforgeeks.org/detect-loop-in-a-linked-list/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Stack",
+    "title": "Next Greater Element",
+    "difficulty": "Medium",
+    "link": "https://www.geeksforgeeks.org/next-greater-element/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Queue",
+    "title": "LRU Cache Implementation",
+    "difficulty": "Medium",
+    "link": "https://www.geeksforgeeks.org/lru-cache-implementation/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Trees",
+    "title": "Check for Balanced Tree",
+    "difficulty": "Easy",
+    "link": "https://www.geeksforgeeks.org/how-to-determine-if-a-binary-tree-is-balanced/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Graphs",
+    "title": "Detect Cycle in a Directed Graph",
+    "difficulty": "Medium",
+    "link": "https://www.geeksforgeeks.org/detect-cycle-in-a-graph/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "Matrix Chain Multiplication",
+    "difficulty": "Hard",
+    "link": "https://www.geeksforgeeks.org/matrix-chain-multiplication-dp-8/"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Arrays",
+    "title": "Array Manipulation",
+    "difficulty": "Hard",
+    "link": "https://www.hackerrank.com/challenges/array-manipulation/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Strings",
+    "title": "Sherlock and the Valid String",
+    "difficulty": "Medium",
+    "link": "https://www.hackerrank.com/challenges/sherlock-and-valid-string/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Linked List",
+    "title": "Detect a Cycle",
+    "difficulty": "Easy",
+    "link": "https://www.hackerrank.com/challenges/detect-whether-a-linked-list-contains-a-cycle/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Stack",
+    "title": "Balanced Brackets",
+    "difficulty": "Medium",
+    "link": "https://www.hackerrank.com/challenges/balanced-brackets/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Queue",
+    "title": "Down to Zero II",
+    "difficulty": "Medium",
+    "link": "https://www.hackerrank.com/challenges/down-to-zero-ii/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Trees",
+    "title": "Tree: Height of a Binary Tree",
+    "difficulty": "Easy",
+    "link": "https://www.hackerrank.com/challenges/tree-height-of-a-binary-tree/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Graphs",
+    "title": "BFS: Shortest Reach in a Graph",
+    "difficulty": "Medium",
+    "link": "https://www.hackerrank.com/challenges/bfsshortreach/problem"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "Max Array Sum",
+    "difficulty": "Medium",
+    "link": "https://www.hackerrank.com/challenges/max-array-sum/problem"
+  },
+  {
+    "platform": "CodeChef",
+    "subject": "DSA",
+    "topic": "Arrays",
+    "title": "Missing a Point",
+    "difficulty": "Easy",
+    "link": "https://www.codechef.com/problems/POINTS"
+  },
+  {
+    "platform": "CodeChef",
+    "subject": "DSA",
+    "topic": "Strings",
+    "title": "Palindromic Substrings",
+    "difficulty": "Medium",
+    "link": "https://www.codechef.com/problems/PALINGAM"
+  },
+  {
+    "platform": "CodeChef",
+    "subject": "DSA",
+    "topic": "Graphs",
+    "title": "Chef and Roads",
+    "difficulty": "Medium",
+    "link": "https://www.codechef.com/problems/ROADS"
+  },
+  {
+    "platform": "CodeChef",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "The Minimum Number Of Moves",
+    "difficulty": "Hard",
+    "link": "https://www.codechef.com/problems/MINMOVE"
+  },
+  {
+    "platform": "CodeStudio",
+    "subject": "DSA",
+    "topic": "Arrays",
+    "title": "Sort 0 1 2",
+    "difficulty": "Easy",
+    "link": "https://www.naukri.com/code360/problems/sort-0-1-2_631055"
+  },
+  {
+    "platform": "CodeStudio",
+    "subject": "DSA",
+    "topic": "Linked List",
+    "title": "Merge Two Sorted Linked Lists",
+    "difficulty": "Easy",
+    "link": "https://www.naukri.com/code360/problems/merge-two-sorted-linked-lists_800332"
+  },
+  {
+    "platform": "CodeStudio",
+    "subject": "DSA",
+    "topic": "Stack",
+    "title": "Next Greater Element",
+    "difficulty": "Medium",
+    "link": "https://www.naukri.com/code360/problems/next-greater-element_670312"
+  },
+  {
+    "platform": "CodeStudio",
+    "subject": "DSA",
+    "topic": "Trees",
+    "title": "ZigZag Traversal of Binary Tree",
+    "difficulty": "Medium",
+    "link": "https://www.naukri.com/code360/problems/zig-zag-traversal-of-binary-tree_920532"
+  },
+  {
+    "platform": "CodeStudio",
+    "subject": "DSA",
+    "topic": "Dynamic Programming",
+    "title": "0 1 Knapsack",
+    "difficulty": "Medium",
+    "link": "https://www.naukri.com/code360/problems/0-1-knapsack_920542"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DBMS",
+    "topic": "Normalization",
+    "title": "Combine Two Tables",
+    "difficulty": "Easy",
+    "link": "https://leetcode.com/problems/combine-two-tables/"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "DBMS",
+    "topic": "Normalization",
+    "title": "The Report",
+    "difficulty": "Medium",
+    "link": "https://www.hackerrank.com/challenges/the-report/problem"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "Operating System",
+    "topic": "Deadlock",
+    "title": "Banker's Algorithm",
+    "difficulty": "Medium",
+    "link": "https://www.geeksforgeeks.org/bankers-algorithm-in-operating-system-2/"
+  },
+  {
+    "platform": "HackerRank",
+    "subject": "Operating System",
+    "topic": "Deadlock",
+    "title": "Deadlock Detection",
+    "difficulty": "Hard",
+    "link": "https://www.hackerrank.com/challenges/deadlock/problem"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "Computer Networks",
+    "topic": "TCP/IP",
+    "title": "TCP/IP Model",
+    "difficulty": "Easy",
+    "link": "https://www.geeksforgeeks.org/tcp-ip-model/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "Computer Networks",
+    "topic": "TCP/IP",
+    "title": "Difference between TCP and UDP",
+    "difficulty": "Easy",
+    "link": "https://www.geeksforgeeks.org/differences-between-tcp-and-udp/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "OOPS",
+    "topic": "Inheritance",
+    "title": "Inheritance in C++",
+    "difficulty": "Easy",
+    "link": "https://www.geeksforgeeks.org/inheritance-in-c/"
+  },
+  {
+    "platform": "GeeksforGeeks",
+    "subject": "OOPS",
+    "topic": "Inheritance",
+    "title": "Virtual Functions and Runtime Polymorphism in C++",
+    "difficulty": "Medium",
+    "link": "https://www.geeksforgeeks.org/virtual-function-cpp/"
+  },
+  {
+    "platform": "LeetCode",
+    "subject": "DSA",
+    "topic": "Trees",
+    "title": "Binary Tree Level Order Traversal",
+    "difficulty": "Medium",
+    "link": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+  }
+]

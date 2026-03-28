@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrepTrack | Practice</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="logo">PrepTrack</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html">Home</a>
+        <a href="./practice.html">Practice</a>
+        <a href="./interview-experiences.html">Interview Experiences</a>
+        <a href="./track-preparation.html">Track Preparation</a>
+        <a href="./add-questions.html">Add Questions</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
+    </header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Practice</h1>
+        <p class="subtitle">Your curated list of practice questions will appear here.</p>
+      </section>
+
+      <section class="practice-section">
+        <div class="card filter-card">
+          <h2>Question Practice</h2>
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="subjectFilter">Filter by Subject</label>
+              <select id="subjectFilter" class="filter-select">
+                <option value="All">All</option>
+                <option value="DSA">DSA</option>
+                <option value="DBMS">DBMS</option>
+                <option value="OS">OS</option>
+                <option value="CN">CN</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="topicFilter">Filter by Topic</label>
+              <select id="topicFilter" class="filter-select">
+                <option value="All">All</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="difficultyFilter">Filter by Difficulty</label>
+              <select id="difficultyFilter" class="filter-select">
+                <option value="All">All</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="questionsEmpty" class="empty-state is-hidden">No questions found.</div>
+        <section id="questions-container" class="questions-grid"></section>
+      </section>
+
+      <a class="ghost back-link" href="./index.html">Back to Home</a>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrepTrack | Add Questions</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="logo">PrepTrack</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html">Home</a>
+        <a href="./practice.html">Practice</a>
+        <a href="./interview-experiences.html">Interview Experiences</a>
+        <a href="./track-preparation.html">Track Preparation</a>
+        <a href="./add-questions.html">Add Questions</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
+    </header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Add Questions</h1>
+        <p class="subtitle">Create new questions to track in your preparation.</p>
+      </section>
+
+      <form class="card form-grid">
+        <div class="field">
+          <label for="title">Question Title</label>
+          <input id="title" name="title" type="text" placeholder="Enter question title" />
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" placeholder="DSA / DBMS / OS" />
+        </div>
+        <div class="field">
+          <label for="topic">Topic</label>
+          <input id="topic" name="topic" type="text" placeholder="Arrays / Graphs" />
+        </div>
+        <div class="field">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty" name="difficulty">
+            <option value="">Select</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="link">Reference Link</label>
+          <input id="link" name="link" type="url" placeholder="https://..." />
+        </div>
+        <div class="field full-width">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Optional notes"></textarea>
+        </div>
+        <button type="button" class="primary">Save Question</button>
+      </form>
+
+      <a class="ghost back-link" href="./index.html">Back to Home</a>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

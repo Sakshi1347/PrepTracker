@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PrepTrack | Interview Experiences</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="logo">PrepTrack</div>
+      <nav class="nav-links" id="navLinks">
+        <a href="./index.html">Home</a>
+        <a href="./practice.html">Practice</a>
+        <a href="./interview-experiences.html">Interview Experiences</a>
+        <a href="./track-preparation.html">Track Preparation</a>
+        <a href="./add-questions.html">Add Questions</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">Menu</button>
+    </header>
+
+    <main class="container">
+      <section class="page-hero">
+        <h1>Interview Experiences</h1>
+        <p class="subtitle">Capture and review real interview stories here.</p>
+      </section>
+
+      <section class="filters-bar">
+        <div class="filter-group">
+          <label for="companyFilter">Company</label>
+          <select id="companyFilter">
+            <option value="">All Companies</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="roleFilter">Role</label>
+          <select id="roleFilter">
+            <option value="">All Roles</option>
+          </select>
+        </div>
+      </section>
+
+      <section id="experiences-container" class="experiences-grid"></section>
+
+      <a class="ghost back-link" href="./index.html">Back to Home</a>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
