@@ -364,6 +364,7 @@ textarea {
   padding: 10px 12px;
   border-radius: 8px;
   font-size: 0.95rem;
+  width: 100%;
 }
 
 .filter-select:focus {
@@ -412,6 +413,103 @@ textarea {
 .badge-difficulty {
   background: #0f766e;
   color: #d1fae5;
+}
+
+.progress-section .progress {
+  height: 12px;
+  background: #0f172a;
+}
+
+.progress-section .progress-bar {
+  font-size: 0.75rem;
+}
+
+.progress {
+  width: 100%;
+  background: #0f172a;
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.progress-percent {
+  margin-top: 8px;
+  color: #9ca3af;
+}
+
+.subject-card {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+}
+
+.subject-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+}
+
+.subject-grid .card {
+  padding: 16px;
+}
+
+.progress-section {
+  margin-top: 24px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.list-group {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.list-group-item {
+  background: #0f172a;
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.warning-card {
+  border: 1px solid #f59e0b;
+}
+
+.warning-text {
+  color: #f59e0b;
+  margin-bottom: 8px;
+}
+
+.streak-card {
+  text-align: center;
+}
+
+.streak-count {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f97316;
 }
 
 @media (max-width: 860px) {

@@ -193,6 +193,221 @@ const topicFilter = document.getElementById("topicFilter");
 const difficultyFilter = document.getElementById("difficultyFilter");
 const questionsEmpty = document.getElementById("questionsEmpty");
 
+const getCompletionKey = () => "practiceCompletion";
+
+const getCompletionMap = () => {
+  try {
+    const raw = localStorage.getItem(getCompletionKey());
+    return raw ? JSON.parse(raw) : {};
+  } catch (error) {
+    return {};
+  }
+};
+
+const setCompletionMap = (map) => {
+  localStorage.setItem(getCompletionKey(), JSON.stringify(map));
+};
+
+const updateTrackStats = () => {
+  const totalEl = document.querySelector("[data-stat='total']");
+  const solvedEl = document.querySelector("[data-stat='solved']");
+  const pendingEl = document.getElementById("pendingCount");
+  const easyEl = document.getElementById("easyCount");
+  const mediumEl = document.getElementById("mediumCount");
+  const hardEl = document.getElementById("hardCount");
+  if (!totalEl || !solvedEl) return;
+
+  const completionMap = getCompletionMap();
+  const total = practiceQuestions.length;
+  const solved = practiceQuestions.filter((q) => completionMap[q.id]).length;
+  const pending = Math.max(total - solved, 0);
+  const easySolved = practiceQuestions.filter(
+    (q) => completionMap[q.id] && q.difficulty === "Easy"
+  ).length;
+  const mediumSolved = practiceQuestions.filter(
+    (q) => completionMap[q.id] && q.difficulty === "Medium"
+  ).length;
+  const hardSolved = practiceQuestions.filter(
+    (q) => completionMap[q.id] && q.difficulty === "Hard"
+  ).length;
+
+  totalEl.textContent = total;
+  solvedEl.textContent = solved;
+  if (pendingEl) pendingEl.textContent = pending;
+  if (easyEl) easyEl.textContent = easySolved;
+  if (mediumEl) mediumEl.textContent = mediumSolved;
+  if (hardEl) hardEl.textContent = hardSolved;
+};
+
+const getTodayKey = () => new Date().toISOString().slice(0, 10);
+
+const getCompletionEventsKey = () => "completionEvents";
+
+const getCompletionEvents = () => {
+  try {
+    const raw = localStorage.getItem(getCompletionEventsKey());
+    return raw ? JSON.parse(raw) : [];
+  } catch (error) {
+    return [];
+  }
+};
+
+const setCompletionEvents = (events) => {
+  localStorage.setItem(getCompletionEventsKey(), JSON.stringify(events));
+};
+
+const recordCompletionEvent = (question) => {
+  const events = getCompletionEvents();
+  events.push({
+    id: question.id,
+    title: question.title,
+    date: getTodayKey()
+  });
+  setCompletionEvents(events.slice(-100));
+};
+
+const updateOverallProgress = () => {
+  const totalEl = document.getElementById("overallTotal");
+  const solvedEl = document.getElementById("overallSolved");
+  const unsolvedEl = document.getElementById("overallUnsolved");
+  const percentEl = document.getElementById("overallPercent");
+  const barEl = document.getElementById("overallProgressBar");
+  if (!totalEl || !solvedEl || !unsolvedEl || !percentEl || !barEl) return;
+
+  const completionMap = getCompletionMap();
+  const total = practiceQuestions.length;
+  const solved = practiceQuestions.filter((q) => completionMap[q.id]).length;
+  const unsolved = Math.max(total - solved, 0);
+  const percent = total ? Math.round((solved / total) * 100) : 0;
+
+  totalEl.textContent = total;
+  solvedEl.textContent = solved;
+  unsolvedEl.textContent = unsolved;
+  percentEl.textContent = `${percent}%`;
+  barEl.style.width = `${percent}%`;
+  barEl.setAttribute("aria-valuenow", String(percent));
+};
+
+const updateSubjectProgress = () => {
+  const subjects = ["DSA", "DBMS", "OS", "CN", "Aptitude"];
+  const completionMap = getCompletionMap();
+
+  subjects.forEach((subject) => {
+    const total = practiceQuestions.filter((q) => q.subject === subject).length;
+    const solved = practiceQuestions.filter((q) => q.subject === subject && completionMap[q.id]).length;
+    const percent = total ? Math.round((solved / total) * 100) : 0;
+
+    const totalEl = document.getElementById(`subjectTotal-${subject}`);
+    const solvedEl = document.getElementById(`subjectSolved-${subject}`);
+    const barEl = document.getElementById(`subjectBar-${subject}`);
+
+    if (totalEl) totalEl.textContent = total;
+    if (solvedEl) solvedEl.textContent = solved;
+    if (barEl) barEl.style.width = `${percent}%`;
+  });
+};
+
+const updateDailyGoal = () => {
+  const input = document.getElementById("dailyGoalInput");
+  const summary = document.getElementById("dailyGoalSummary");
+  const bar = document.getElementById("dailyGoalBar");
+  if (!input || !summary || !bar) return;
+
+  const stored = Number(localStorage.getItem("dailyGoal")) || 5;
+  if (!input.value) {
+    input.value = String(stored);
+  }
+  const goal = Number(input.value) || stored;
+  localStorage.setItem("dailyGoal", String(goal));
+
+  const today = getTodayKey();
+  const events = getCompletionEvents();
+  const completedToday = new Set(events.filter((e) => e.date === today).map((e) => e.id)).size;
+  const percent = goal ? Math.min(Math.round((completedToday / goal) * 100), 100) : 0;
+
+  summary.textContent = `Completed: ${completedToday} / ${goal}`;
+  bar.style.width = `${percent}%`;
+};
+
+const updateStreak = () => {
+  const streakEl = document.getElementById("streakCount");
+  if (!streakEl) return;
+
+  const events = getCompletionEvents();
+  const days = new Set(events.map((e) => e.date));
+  let streak = 0;
+  let current = new Date(getTodayKey());
+
+  while (days.has(current.toISOString().slice(0, 10))) {
+    streak += 1;
+    current.setDate(current.getDate() - 1);
+  }
+
+  streakEl.textContent = String(streak);
+};
+
+const updateRevisionList = () => {
+  const listEl = document.getElementById("revisionList");
+  if (!listEl) return;
+  listEl.innerHTML = "";
+
+  const completionMap = getCompletionMap();
+  const topicCounts = {};
+
+  practiceQuestions.forEach((q) => {
+    if (!completionMap[q.id]) {
+      if (!topicCounts[q.topic]) {
+        topicCounts[q.topic] = 0;
+      }
+      topicCounts[q.topic] += 1;
+    }
+  });
+
+  const topics = Object.entries(topicCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([topic]) => topic);
+
+  if (!topics.length) {
+    const item = document.createElement("li");
+    item.className = "list-group-item";
+    item.textContent = "No pending revisions.";
+    listEl.appendChild(item);
+    return;
+  }
+
+  topics.forEach((topic) => {
+    const item = document.createElement("li");
+    item.className = "list-group-item";
+    item.textContent = topic;
+    listEl.appendChild(item);
+  });
+};
+
+const updateDashboard = () => {
+  updateTrackStats();
+  updateOverallProgress();
+  updateSubjectProgress();
+  updateDailyGoal();
+  updateStreak();
+  updateRevisionList();
+};
+
+const ensureQuestionsForStats = async () => {
+  if (practiceQuestions.length) {
+    updateDashboard();
+    return;
+  }
+  try {
+    const response = await fetch("http://localhost:3000/questions");
+    const data = await response.json();
+    practiceQuestions = Array.isArray(data) ? data : [];
+  } catch (error) {
+    practiceQuestions = [];
+  }
+  updateDashboard();
+};
+
 const loadQuestions = async () => {
   if (!questionsContainer) return;
 
@@ -202,6 +417,7 @@ const loadQuestions = async () => {
     practiceQuestions = Array.isArray(data) ? data : [];
     updateTopicOptions(subjectFilter ? subjectFilter.value : "All");
     applyFilters();
+    updateDashboard();
   } catch (error) {
     questionsContainer.innerHTML = "<div class=\"empty-state\">No questions available.</div>";
   }
@@ -270,6 +486,16 @@ const renderQuestionCards = (data) => {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.className = "completion-checkbox";
+    checkbox.checked = Boolean(getCompletionMap()[question.id]);
+    checkbox.addEventListener("change", () => {
+      const completionMap = getCompletionMap();
+      completionMap[question.id] = checkbox.checked;
+      setCompletionMap(completionMap);
+      if (checkbox.checked) {
+        recordCompletionEvent(question);
+      }
+      updateDashboard();
+    });
 
     checkboxWrap.appendChild(checkbox);
 
@@ -330,3 +556,20 @@ if (subjectFilter && topicFilter) {
 }
 
 loadQuestions();
+ensureQuestionsForStats();
+
+window.addEventListener("storage", (event) => {
+  if (event.key === getCompletionKey()) {
+    ensureQuestionsForStats();
+  }
+  if (event.key === getCompletionEventsKey()) {
+    updateDashboard();
+  }
+});
+
+const dailyGoalInput = document.getElementById("dailyGoalInput");
+if (dailyGoalInput) {
+  dailyGoalInput.addEventListener("change", () => {
+    updateDailyGoal();
+  });
+}
